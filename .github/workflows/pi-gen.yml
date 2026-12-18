@@ -201,7 +201,7 @@ jobs:
         if: ${{ env.UPLOAD_TO_RELEASE == 'true' }}
         id: upload_remote
         run: |
-          REMOTE_FILE="Raspbian-${{ inputs.dev_name }}-${{ inputs.pi-gen-version }}-${{ inputs.release_name }}.tar.xz"
+          REMOTE_FILE="Raspbian-${{ inputs.dev_name }}-${{ inputs.pi-gen-version }}-${{ inputs.release_name }}.img.xz"
           echo "remote_file=$REMOTE_FILE" >> $GITHUB_OUTPUT
           rclone copyto -P --stats 1m ${{ steps.build.outputs.image-path }} \
           seeed-storage:pi-gen-images/$REMOTE_FILE
@@ -239,7 +239,7 @@ jobs:
       - name: create file ${{ inputs.dev_name }}-info.txt
         if: ${{ env.UPLOAD_TO_RELEASE == 'true' }}
         run: |
-          echo "Image: Raspbian-${{ inputs.dev_name }}-${{ inputs.pi-gen-version }}-${{ inputs.release_name }}.tar.xz" > ${{ inputs.dev_name }}-info.txt
+          echo "Image: Raspbian-${{ inputs.dev_name }}-${{ inputs.pi-gen-version }}-${{ inputs.release_name }}.img.xz" > ${{ inputs.dev_name }}-info.txt
           echo "Download URL: ${{ env.RCLONE_SHARE_URL }}" >> ${{ inputs.dev_name }}-info.txt
           echo "Username: ${{ inputs.username }}" >> ${{ inputs.dev_name }}-info.txt
           echo "Password: ${{ inputs.password }}" >> ${{ inputs.dev_name }}-info.txt

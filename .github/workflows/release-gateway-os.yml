@@ -261,7 +261,7 @@ jobs:
           IMAGE_PATH='${{ steps.build.outputs.image-path }}'
           DEV='${{ inputs.dev_name }}'
           TAG="gateway-os-$VER"
-          IMAGE_NAME="$TAG-$DEV-${{ inputs.pi-gen-version }}.tar.xz"
+          IMAGE_NAME="$TAG-$DEV-${{ inputs.pi-gen-version }}.img.xz"
 
           {
             echo "Image: $IMAGE_NAME"
@@ -381,7 +381,7 @@ jobs:
           IMAGE_PATH: ${{ steps.build.outputs.image-path }}
         run: |
           DEV='${{ inputs.dev_name }}'
-          ASSET="${TAG}-${DEV}-${{ inputs.pi-gen-version }}.tar.xz"
+          ASSET="${TAG}-${DEV}-${{ inputs.pi-gen-version }}.img.xz"
           cp "$IMAGE_PATH" "$ASSET"
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             # Re-run: refresh assets only, keep any hand-edited notes.
